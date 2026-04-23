@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEO Demo - Europe Musician Map with MapLibre GL JS</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="panel">
+          <p class="eyebrow">GEO / MapLibre GL JS Demo</p>
+          <h1>歐洲音樂家地圖</h1>
+          <p class="intro">
+            這個頁面示範如何用 <strong>MapLibre GL JS</strong> 做互動式地圖、
+            自訂圖層、可點擊 icon、以及音樂家資訊視窗。
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>位置控制</h2>
+          <label class="field">
+            <span>經度 Longitude</span>
+            <input id="lng-input" type="number" step="0.0001" value="16.3738" />
+          </label>
+          <label class="field">
+            <span>緯度 Latitude</span>
+            <input id="lat-input" type="number" step="0.0001" value="48.2082" />
+          </label>
+          <label class="field">
+            <span>地點標籤</span>
+            <input id="label-input" type="text" value="Vienna, Austria" />
+          </label>
+
+          <div class="button-row">
+            <button id="apply-location" class="primary-button">套用位置</button>
+            <button id="reset-austria" class="ghost-button">回到奧地利</button>
+          </div>
+
+          <div class="preset-row">
+            <button class="chip" data-preset="vienna">Vienna</button>
+            <button class="chip" data-preset="salzburg">Salzburg</button>
+            <button class="chip" data-preset="paris">Paris</button>
+            <button class="chip" data-preset="prague">Prague</button>
+          </div>
+
+          <div class="coord-card">
+            <div>
+              <p class="coord-label">目前中心</p>
+              <p id="current-location-name" class="coord-title">Vienna, Austria</p>
+            </div>
+            <p id="current-coords" class="coord-value">Lng 16.3738 / Lat 48.2082</p>
+          </div>
+
+          <p class="hint">
+            地圖上的音符 icon 是目前選定位置。點它會跳出音樂家資訊畫面。
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>最近的音樂家</h2>
+          <ul id="nearest-list" class="nearest-list"></ul>
+        </div>
+
+        <div class="panel">
+          <h2>展示需要哪些資料？</h2>
+          <ol class="data-list">
+            <li>底圖樣式或 tile service（目前用 MapLibre 官方 demo style）</li>
+            <li>音樂家座標資料（姓名、城市、經緯度）</li>
+            <li>音樂家描述資料（年代、流派、代表作）</li>
+            <li>圖片 / 音訊素材網址與授權資訊</li>
+            <li>如果要 3D 地形，還需要 raster-dem tiles，不是原始 DEM 檔就能直接上</li>
+          </ol>
+        </div>
+      </aside>
+
+      <main class="map-stage">
+        <div id="map"></div>
+      </main>
+    </div>
+
+    <div id="musician-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button id="close-modal" class="close-button" type="button" aria-label="Close">
+          ×
+        </button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
